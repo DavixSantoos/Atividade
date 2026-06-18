@@ -76,6 +76,7 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
+builder.Services.AddScoped<IFormaPagamentoService, FormaPagamentoService>();
 
 var app = builder.Build();
 

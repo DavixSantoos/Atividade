@@ -12,6 +12,21 @@ namespace ControleEstoque.API.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "FormaPagamentos",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Nome = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Tipo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Ativo = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_FormaPagamentos", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Fornecedores",
                 columns: table => new
                 {
@@ -182,6 +197,9 @@ namespace ControleEstoque.API.Migrations
         {
             migrationBuilder.DropTable(
                 name: "ContasReceber");
+
+            migrationBuilder.DropTable(
+                name: "FormaPagamentos");
 
             migrationBuilder.DropTable(
                 name: "ItensPedido");

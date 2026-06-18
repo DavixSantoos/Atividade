@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ControleEstoque.API.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260609224946_Inicial")]
+    [Migration("20260616234048_Inicial")]
     partial class Inicial
     {
         /// <inheritdoc />
@@ -60,6 +60,30 @@ namespace ControleEstoque.API.Migrations
                     b.HasIndex("ClienteId");
 
                     b.ToTable("ContasReceber");
+                });
+
+            modelBuilder.Entity("ControleEstoque.API.Models.FormaPagamento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FormaPagamentos");
                 });
 
             modelBuilder.Entity("ControleEstoque.API.Models.Fornecedor", b =>
